@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saved Bills</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/print.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Saved Bills</h1>
+      <p>View, print, or download previous bills</p>
+    </div>
+
+    <nav>
+      <a href="index.html">Billing</a>
+      <button id="logoutBtn" class="danger-btn">Logout</button>
+    </nav>
+  </header>
+
+  <main class="card wide-card">
+    <h2>Bill History</h2>
+    <div id="savedBillsList"></div>
+  </main>
+
+  <section id="receiptArea" class="receipt-section hidden"></section>
+
+  <script type="module" src="js/bills.js"></script>
+</body>
+</html>

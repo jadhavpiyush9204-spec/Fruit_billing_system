@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Fruit Billing Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/print.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🍎</div>
+        <div>
+          <h2>FruitBill Pro</h2>
+          <p>Smart Billing System</p>
+        </div>
+      </div>
+
+      <a class="nav-link active" href="index.html">Dashboard</a>
+      <a class="nav-link" href="bills.html">Saved Bills</a>
+
+      <button id="logoutBtn" class="logout-btn">Logout</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1>Real-Time Fruit Billing</h1>
+          <p>Auto fruit detection from API and instant billing</p>
+        </div>
+
+        <div class="status-pill" id="apiStatusText">Checking API...</div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span>Total Fruits</span>
+          <h2 id="currentFruitCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <span>Total Items</span>
+          <h2 id="totalItemsText">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <span>Subtotal</span>
+          <h2>₹<span id="subtotalText">0.00</span></h2>
+        </div>
+
+        <div class="stat-card green">
+          <span>Total Amount</span>
+          <h2>₹<span id="totalText">0.00</span></h2>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="glass-card">
+          <div class="section-title">
+            <div>
+              <h2>Live Fruit Data</h2>
+              <p>Fruit quantity is fetched automatically from API 2.</p>
+            </div>
+
+            <button id="refreshBtn" class="secondary-btn">Refresh</button>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fruit Image</th>
+                  <th>Fruit</th>
+                  <th>Quantity</th>
+                  <th>Saved Price</th>
+                  <th>Amount</th>
+                  <th>Price Action</th>
+                </tr>
+              </thead>
+              <tbody id="billItemsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="glass-card billing-card">
+          <h2>Bill Summary</h2>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong>₹<span id="summarySubtotalText">0.00</span></strong>
+          </div>
+
+          <div class="summary-row">
+            <span>GST</span>
+            <strong>₹<span id="gstText">0.00</span></strong>
+          </div>
+
+          <div class="summary-row total">
+            <span>Grand Total</span>
+            <strong>₹<span id="summaryTotalText">0.00</span></strong>
+          </div>
+
+          <button id="createBillBtn" class="success-btn full-btn">
+            Create Bill & Reset Fruit Count
+          </button>
+
+          <p class="small-note">
+            After bill creation, API 4 should reset fruit count to zero.
+          </p>
+        </div>
+      </section>
+
+      <section id="receiptArea" class="receipt-section hidden"></section>
+    </main>
+
+    <script type="module" src="js/script.js"></script>
+  </body>
+</html>

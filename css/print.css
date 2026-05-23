@@ -1,0 +1,90 @@
+.receipt-section {
+  max-width: 420px;
+  margin: 28px auto;
+  background: white;
+  color: black;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid #ddd;
+  font-family: "Courier New", monospace;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+}
+
+.receipt {
+  width: 100%;
+}
+
+.receipt h2,
+.receipt p {
+  text-align: center;
+  margin: 4px 0;
+}
+
+.receipt .line {
+  border-top: 1px dashed #000;
+  margin: 10px 0;
+}
+
+.receipt table {
+  width: 100%;
+  font-size: 12px;
+  border-collapse: collapse;
+}
+
+.receipt th,
+.receipt td {
+  padding: 6px 2px;
+  border-bottom: 1px dashed #ccc;
+}
+
+.receipt .total-row {
+  font-weight: bold;
+}
+
+.receipt .barcode {
+  text-align: center;
+  margin-top: 12px;
+}
+
+.receipt svg {
+  max-width: 100%;
+}
+
+.scan-text,
+.bill-url {
+  font-size: 10px;
+  word-break: break-all;
+}
+
+.receipt-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #receiptArea,
+  #receiptArea * {
+    visibility: visible;
+  }
+
+  #receiptArea {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none;
+    box-shadow: none;
+    margin: 0;
+    padding: 10px;
+  }
+
+  .receipt-actions {
+    display: none !important;
+  }
+}
